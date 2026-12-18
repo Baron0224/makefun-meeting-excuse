@@ -103,17 +103,33 @@ def validate(text):
     # Gate: 1 to 150 characters of UTF-8, not only whitespace.
     assert MIN_CHARS <= len(text) <= MAX_CHARS, len(text)
     assert text.strip(), "entry is only whitespace"
+    # Criterion 4 (second pass): the line must read exactly
+    # as spoken -- no padding at either end and no double
+    # space a reader would trip over mid-breath.
+    assert text == text.strip(), repr(text)
+    assert "  " not in text, repr(text)
     # Criterion 5: one sentence, at most 20 words.
     words = text.split()
     assert len(words) == EXPECTED_WORDS, words
     assert len(words) <= MAX_WORDS, words
     assert text.count(".") == 1, text
     assert text.endswith("."), text
+    # Criterion 4 (second pass): one breath means no
+    # semicolon or colon hinge -- either would split the
+    # sentence into two clauses a speaker has to steer,
+    # and the brief rewards a line that lands whole.
+    assert ";" not in text, text
+    assert ":" not in text, text
     # Criterion 1: the apology a boss actually hears first.
     assert text.startswith(REQUIRED_OPENING), text
     # Criterion 3: the joke is built from the calendar's own
     # printed word, quoted as the calendar prints it.
     assert CALENDAR_WORD in text, text
+    # Criterion 3 (second pass): exactly one quoted word.
+    # A second pair of quotes would turn the calendar's
+    # label into a pattern and dilute the single word the
+    # pun is built from.
+    assert text.count("'") == 2, text
     # Criterion 2: the pun beat must precede the escalation,
     # and "existed" must be the final word -- moving either
     # spoils the twist the last beat exists to deliver.
