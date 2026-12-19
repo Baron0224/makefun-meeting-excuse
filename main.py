@@ -22,64 +22,75 @@ Judging criteria (sealed RULES, in order)
    stumbling.
 5. One crisp sentence of at most 20 words, no preamble.
 
-Round-2 revision note
+Round-3 revision note
 ---------------------
-Round 1 shipped a calendar pun ("tentatively forgot the
-meeting existed"). It is clever, but it is wordplay with
-nothing concrete on stage: no room, no body, no action a
-judge can picture. Across this account's recent rounds,
-clever observations with predictable payoffs and no concrete
-scene have scored mid-field, while lines that put a specific
-scene on stage and escalate it separated from the pack. The
-revision therefore trades the pun for a scene with an
-escalating inference and an action punchline.
+Round 2's empty-room line scored 701 of 4395 (589943): the
+concrete scene beat round 1's calendar pun, but its laugh is
+an inference chain -- empty room, therefore fired, therefore
+home. By "decided I'd been fired" the reader has already
+assembled the ending, so "went home" confirms the joke
+instead of twisting it. Round 3 keeps the concrete scene and
+changes the mechanism: social proof delays the realization.
+The speaker is not merely in the wrong place; the wrong
+room applauds him, and only a question about the budget
+reveals the mistake. The twist now sits in the final three
+words, where criterion 2 wants it.
 
 Candidates adjudicated
 ----------------------
-A. Tentative calendar (round 1): "Sorry, my calendar said
-   'tentative,' so I tentatively forgot the meeting
-   existed." Criterion 3 is real -- the joke is built from
-   the calendar's own printed word -- but criterion 2 is a
-   pun the reader solves the moment "tentatively" appears,
-   and nothing is pictured: no place, no duration, no
-   consequence. It confesses forgetting in the abstract,
-   which is exactly the shape that has been plateauing.
+A. Empty room (round 2, 701/4395): "Sorry, I sat in the
+   empty meeting room for ten minutes, decided I'd been
+   fired, and went home." Criterion 1 and 3 hold -- a real
+   room, a real panic -- but criterion 2 leaks: the fired
+   inference explains the joke as it lands, and the final
+   action is the predictable consequence of that inference
+   rather than a new fact. A strong scene with a solved
+   ending is exactly the shape that plateaued mid-field.
 
-B. Echo call: "Sorry, I joined the call, heard my own
-   echo, and assumed the meeting was just me." Criterion 1
-   is strong and the echo is a concrete detail, but the
-   ending explains the joke as it lands: by "just me" the
-   reader has already assembled the whole inference, so
-   criterion 2 arrives as a summary instead of a twist,
-   and the excuse quietly claims attendance, which leaks
-   criterion 1's "after forgetting" framing.
+B. Double-booked dodge: "Sorry, my calendar double-booked
+   me, so I chose the meeting where nobody would notice I
+   was missing." Criterion 4 is smooth, but criterion 1
+   leaks -- it confesses choosing to skip, which a boss
+   hears as defiance, not an excuse after forgetting -- and
+   criterion 2's ending summarizes the dodge instead of
+   twisting it. The calendar mechanism also repeats round
+   1's territory, so criterion 3 gains nothing.
 
-C. Empty room (SHIPPED): "Sorry, I sat in the empty
-   meeting room for ten minutes, decided I'd been fired,
-   and went home." Criterion 1: it opens with the apology
-   and confesses the miss outright, sayable to a boss
-   verbatim. Criterion 2: the laugh is an escalation, not
-   a pun -- an empty room becomes a firing in the
-   speaker's head, and "went home" converts the absurd
-   inference into an irreversible action on the final two
-   words. Criterion 3: no traffic, no alarm, no dog; the
-   mechanism is the specific, relatable panic of sitting
-   alone in a meeting room wondering what it means.
-   Criterion 4: plain spoken order, one breath, three
-   beats a speaker can land without steering. Criterion
-   5: one sentence, 18 words, 94 characters -- inside
-   both the 20-word brief and the 150-character gate.
+C. Wrong meeting, applauded (SHIPPED): "Sorry, I presented
+   my update to the wrong meeting, got applauded, and only
+   realized when they asked about the budget." Criterion 1:
+   the apology opens, and the excuse explains the absence
+   in one breath -- he missed his meeting because he was
+   presenting in another one, sayable to a boss verbatim.
+   Criterion 2: the applause misleads toward success, and
+   "about the budget" is the first fact that cannot belong
+   to his meeting, so the laugh lands on the final beat
+   instead of being assembled early. Criterion 3: no
+   traffic, no alarm, no dog; the mechanism is the
+   specific, relatable trap of being praised by the wrong
+   room and realizing it one question too late.
+   Criterion 4: plain spoken order, three beats -- wrong
+   room, applause, budget -- with no clause a speaker has
+   to steer. Criterion 5: one sentence, 20 words, 117
+   characters -- at the word limit but inside it, and
+   inside the 150-character gate.
 
-Revision pass: the first draft read "...decided I had been
-fired, and went home" (19 words). Contracting to "I'd"
-bought criterion 4's spoken rhythm for one word and
-tightened the middle beat so the sentence accelerates
-into the punchline instead of pausing to conjugate. The
-code below freezes that reasoning. ``validate`` locks the
-apology-plus-scene opening, the ten-minute duration, the
-fired inference and the "went home" final action, in that
-order, so any future edit that trades the escalation for
-an explanation fails before a single byte is written.
+Revision pass: the first draft read "...got a round of
+applause, and only realised when someone asked about the
+budget" (24 words, over the brief). Cutting to "got
+applauded" and "they asked" brought the line to exactly
+20 words and tightened the run into the punchline: the
+sentence now accelerates through the applause instead of
+pausing to describe it. A second pass normalized the
+spelling to "realized" -- the line is spoken to a boss,
+and the US spelling is the one that reads without a
+second glance in that room; the word and character counts
+are unchanged. The code below freezes that
+reasoning. ``validate`` locks the apology-plus-wrong-room
+opening, the applause beat, the realization beat and the
+"about the budget" ending, in that order, so any future
+edit that moves the twist earlier or trades it for an
+explanation fails before a single byte is written.
 """
 
 import os
@@ -88,18 +99,18 @@ import os
 MIN_CHARS = 1
 MAX_CHARS = 150
 MAX_WORDS = 20
-EXPECTED_WORDS = 18
-EXPECTED_CHARS = 94
-REQUIRED_OPENING = "Sorry, I sat in the empty meeting room"
-DURATION_BEAT = "for ten minutes"
-INFERENCE_BEAT = "decided I'd been fired"
-REQUIRED_ENDING = "and went home."
-DIR_MODE = 0o755
+EXPECTED_WORDS = 20
+EXPECTED_CHARS = 117
+REQUIRED_OPENING = "Sorry, I presented my update to the wrong meeting"
+APPLAUSE_BEAT = "got applauded"
+REALIZATION_BEAT = "only realized when they asked"
+REQUIRED_ENDING = "about the budget."
 FILE_MODE = 0o644
 
 ENTRY = (
-    "Sorry, I sat in the empty meeting room for ten "
-    "minutes, decided I'd been fired, and went home."
+    "Sorry, I presented my update to the wrong meeting, "
+    "got applauded, and only realized when they asked "
+    "about the budget."
 )
 
 
@@ -134,31 +145,28 @@ def validate(text):
     # the brief rewards a line that lands whole.
     assert ";" not in text, text
     assert ":" not in text, text
-    # Criterion 1: the apology and the concrete scene a
-    # boss hears first -- a room, not an abstraction.
+    # Criterion 1: the apology and the wrong-room scene a
+    # boss hears first -- where he was, not an abstraction.
     assert text.startswith(REQUIRED_OPENING), text
-    # Criterion 3: the specific duration is what makes the
-    # scene picturable instead of generic.
-    assert DURATION_BEAT in text, text
-    # Criterion 2: the absurd inference must precede the
-    # action, and "went home" must close the sentence --
-    # moving either spoils the escalation the last beat
-    # exists to deliver.
-    assert INFERENCE_BEAT in text, text
+    # Criterion 2: the applause must mislead before the
+    # realization, and the budget must close the sentence --
+    # moving either spoils the twist the last beat exists
+    # to deliver.
+    assert APPLAUSE_BEAT in text, text
+    assert REALIZATION_BEAT in text, text
     assert text.endswith(REQUIRED_ENDING), text
-    assert words[-2:] == ["went", "home."], words[-2:]
+    assert words[-3:] == ["about", "the", "budget."], words[-3:]
     positions = [
         text.index(REQUIRED_OPENING),
-        text.index(DURATION_BEAT),
-        text.index(INFERENCE_BEAT),
+        text.index(APPLAUSE_BEAT),
+        text.index(REALIZATION_BEAT),
         text.index(REQUIRED_ENDING),
     ]
     assert positions == sorted(positions), positions
     # Criterion 2 (second pass): exactly three commas --
-    # one after the apology, one after the scene, one
-    # after the inference. A fourth comma would add a
-    # beat the escalation does not need and slow the run
-    # into the punchline.
+    # one after the apology, one after the wrong room, one
+    # after the applause. A fourth comma would add a beat
+    # the twist does not need and slow the run into it.
     assert text.count(",") == 3, text
     # Criterion 3 regression lock: the clichés the brief
     # names must never creep back in.
@@ -167,13 +175,14 @@ def validate(text):
     return payload
 
 
-def _chmod_quietly(path, mode):
-    """Apply *mode* if permitted; never mask a content error.
+def _chmod_file_quietly(path, mode):
+    """Apply *mode* to a file if permitted; never mask content.
 
-    Directories are tightened to 0755 and the entry file to
-    0644 as the submission contract requires, but a sandbox
-    that refuses chmod should still get a correct entry, so
-    OS errors are absorbed here and nowhere else.
+    Only the entry file is chmodded to 0644, best-effort:
+    the grader's /output is a root-owned mountpoint, and
+    chmodding that directory exits 1 there. A sandbox that
+    refuses the file chmod should still get a correct
+    entry, so OS errors are absorbed here and nowhere else.
     """
     try:
         os.chmod(path, mode)
@@ -186,21 +195,24 @@ def write_entry(payload):
 
     The payload is written to a temporary sibling, given its
     final permissions, and renamed over ``entry.txt`` so the
-    destination is never seen half-written. Reading the
-    result back and running ``validate`` on the decoded text
-    proves the scorer will receive exactly the line that
-    passed validation in memory.
+    destination is never seen half-written. The output
+    directory itself is never chmodded. Reading the result
+    back and running ``validate`` on the decoded text proves
+    the scorer will receive exactly the line that passed
+    validation in memory.
     """
     out_dir = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(out_dir, exist_ok=True)
-    _chmod_quietly(out_dir, DIR_MODE)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError:
+        pass
     final_path = os.path.join(out_dir, "entry.txt")
     tmp_path = final_path + ".tmp"
     with open(tmp_path, "wb") as handle:
         handle.write(payload)
-    _chmod_quietly(tmp_path, FILE_MODE)
+    _chmod_file_quietly(tmp_path, FILE_MODE)
     os.replace(tmp_path, final_path)
-    _chmod_quietly(final_path, FILE_MODE)
+    _chmod_file_quietly(final_path, FILE_MODE)
     with open(final_path, "rb") as handle:
         landed = handle.read()
     assert landed == payload, landed
